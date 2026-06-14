@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><script>
+// --- AUTHENTICATION GUARD ---
+// Redirect to login if not authenticated
+if (localStorage.getItem('isLoggedIn') !== 'true') {
+    window.location.replace('login.html');
+}
+
+// Global Logout Handler
+document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('a');
+    links.forEach(link => {
+        const text = link.innerText.toLowerCase();
+        const href = link.getAttribute('href');
+        if (text.includes('keluar') || text.includes('logout') || href === 'login.html') {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userNIM');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userRole');
+                window.location.replace('login.html');
+            });
+        }
+    });
+});
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LAB SIPIL UM Parepare - User Profile</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background-off-white": "#F8F9FA",
+                        "tertiary-container": "#943e46",
+                        "outline-variant": "#708090",
+                        "secondary-container": "#cbe7f5",
+                        "safety-orange": "#000080",
+                        "on-primary-container": "#8ee4a6",
+                        "inverse-primary": "#83d99c",
+                        "secondary-fixed": "#cbe7f5",
+                        "background": "#f6fbf3",
+                        "surface-container": "#ebefe8",
+                        "on-secondary-fixed": "#021f29",
+                        "on-surface": "#181d19",
+                        "inverse-on-surface": "#eef2eb",
+                        "surface": "#f6fbf3",
+                        "on-primary-fixed-variant": "#00522a",
+                        "tertiary": "#762730",
+                        "on-surface-variant": "#3f4940",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-tertiary-fixed": "#40000c",
+                        "surface-tint": "#0b6d3b",
+                        "surface-container-high": "#e5e9e2",
+                        "secondary": "#708090",
+                        "inverse-surface": "#2d322d",
+                        "tertiary-fixed": "#ffdada",
+                        "primary": "#800000",
+                        "surface-bright": "#f6fbf3",
+                        "on-primary-fixed": "#00210e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "outline": "#708090",
+                        "on-background": "#181d19",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#800000",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#9ef6b6",
+                        "surface-variant": "#dfe4dd",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "text-muted": "#6C757D",
+                        "on-tertiary-container": "#ffc3c5",
+                        "surface-container-low": "#f1f5ee",
+                        "on-tertiary-fixed-variant": "#7b2b34",
+                        "error": "#ba1a1a",
+                        "danger-red": "#DC3545",
+                        "surface-dim": "#d7dbd4",
+                        "on-secondary-container": "#4e6874",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#dfe4dd",
+                        "primary-fixed-dim": "#83d99c",
+                        "on-error-container": "#93000a",
+                        "text-charcoal": "#212529",
+                        "concrete-grey": "#546E7A",
+                        "navy-blue": "#000080",
+                        "structural-slate": "#708090"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sidebar-width": "280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "sidebar-collapsed": "80px",
+                        "unit": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Open Sans"],
+                        "headline-sm": ["Montserrat"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "body-md": ["Open Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-sm": ["Open Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<script>
+// --- GLOBAL SEARCH ---
+function handleGlobalSearch(event) {
+    if (event.key === 'Enter') {
+        const query = event.target.value;
+        if (query.trim() !== '') {
+            window.location.href = 'modules.html?q=' + encodeURIComponent(query);
+        }
+    }
+}
+</script></head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex selection:bg-primary-container selection:text-white">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-sidebar-width fixed left-0 top-0 shadow-sm bg-surface-container-low border-r border-outline-variant z-50" id="sidebar">
+<!-- Brand Area -->
+<div class="p-6 flex items-center gap-4 border-b border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary"><img alt="Logo UM Parepare" class="w-full h-full object-cover rounded-full" src="https://assets.nsd.co.id/images/kampus/logo/Universitas-Muhammadiyah-Pare-Pare.png"/></div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">SiLab Sipil</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Precision &amp; Safety</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="index.html">
+<span class="material-symbols-outlined text-secondary">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="modules.html">
+<span class="material-symbols-outlined text-secondary">science</span>
+<span class="">Lab Modules</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="calculator.html">
+<span class="material-symbols-outlined text-secondary">analytics</span>
+<span class="">Data Analysis</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="schedule.html">
+<span class="material-symbols-outlined text-secondary">calendar_today</span>
+<span class="">Schedule</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="reports.html">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="">Reports</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="inventory.html">
+<span class="material-symbols-outlined text-secondary">inventory_2</span>
+<span class="">Inventory</span>
+</a>
+</nav>
+<!-- CTA Bottom -->
+<div class="p-6 border-t border-outline-variant/30">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary-container text-on-primary rounded-xl font-body-md font-semibold hover:bg-surface-tint transition-all duration-200 shadow-sm hover:shadow active:scale-95" onclick="window.location.href='modules.html'">
+<span class="material-symbols-outlined">add</span>
+                    New Lab Test
+                </button>
+</div>
+<div class="p-6 border-t border-outline-variant/30 mt-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant cursor-pointer" onclick="window.location.href='profile.html'">
+<img alt="Dr. H. Rahman" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgIJ9zegq8a5GiBroMbKbOkFfTtmGRn-_YaJi9YDiqxa4MA7cYxgsKQjv-NbqH2EA76gK5bVnXC_0jR_IRM0YVSWzQ-N2RIzX792gQpBE0hFmWD7IWYbHQeZPUWGmugzKe1cFr5iXJ-YCL7y54zuwXqojCjsLTJWDG79xNKUNUx4k4mpL3DgpSQduNBaP8cMApxudtewsVguYrEPnpRvJgvsP1pyhbFmpytfQ0N9zjuwFF6jWQHWIJZRZFQI-_68LEva6YwfehFrY"/>
+</div>
+<div class="min-w-0">
+<p class="text-body-sm font-bold text-on-surface truncate">Dr. H. Rahman</p>
+<p class="text-label-sm text-on-surface-variant truncate">Lead Engineer</p>
+</div>
+<button class="ml-auto p-1 text-secondary hover:bg-surface-container rounded-full" onclick="window.location.href='settings.html'">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div></aside>
+<!-- Mobile Overlay -->
+<div class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden" id="mobile-overlay"></div>
+<!-- Main Content Canvas -->
+<div class="flex-grow flex flex-col md:ml-64 w-full min-h-screen">
+<!-- TopAppBar -->
+<header class="h-16 fixed top-0 right-0 left-0 md:left-sidebar-width z-30 bg-surface shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full ml-auto transition-all border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden p-2 text-secondary hover:bg-surface-container rounded-full" id="sidebar-toggle">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-bold text-primary hidden sm:block">LAB SIPIL UM Parepare</span>
+</div>
+<div class="flex items-center gap-2 md:gap-4">
+<!-- Search Bar (on_right logic) -->
+<div class="hidden md:flex items-center bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-secondary text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-48 placeholder-text-muted" id="global-search-input" onkeypress="handleGlobalSearch(event)" placeholder="Cari modul / standar..." type="text"/>
+</div>
+<!-- Trailing Icons -->
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-transform hover:scale-105">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-transform hover:scale-105 hidden sm:block">
+<span class="material-symbols-outlined">help</span>
+</button>
+<!-- Profile Avatar -->
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-transform hover:scale-105 hidden sm:block" onclick="window.location.href='settings.html'"><span class="material-symbols-outlined">settings</span></button></div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow p-md md:p-gutter max-w-container-max mx-auto w-full md:ml-sidebar-width pt-24">
+<!-- Profile Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Identity & Contact -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- ID Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm relative group">
+<!-- Decorative Header -->
+<div class="h-24 bg-primary-container relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+CjxwYXRoIGQ9Ik0wIDBMMTkuNSAxOS41TTIwIDBMMCAyME0xMCAwTDEwIDIwTTAgMTBMMjAgMTAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiLz4KPC9zdmc+')] opacity-30"></div>
+</div>
+<!-- Avatar -->
+<div class="absolute top-12 left-1/2 transform -translate-x-1/2 w-24 h-24 rounded-full border-4 border-surface-container-lowest overflow-hidden bg-surface-container">
+<img alt="Dr. H. Rahman" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5u8V7WfID0dxyalViMSLy10DFDjeMD1tqwGGlgU-77dDAVZCRdRq88-M7sj-NB2N0c6g7HDo697Cu3Kosae2yvGbkkthwdp-_zxwzSUeX7ZZ6vqROm60V4lxSsMUAFpHofiwzcDIFqsTLngFbjVWIy30aqJe0ZbuI5Eo3boFCjmtEFywxl-HqDtI5FBEQasQKKPw5Cc4h0o_Gt6MB1BB8XyveOvPKkolOQCFvJXjFvoAHW3XGgCjaKFLZz4_LdAvAme-kkTv8IMg"/>
+</div>
+<!-- Info -->
+<div class="pt-16 pb-lg px-gutter text-center">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-xs">Dr. H. Rahman, S.T., M.T.</h3>
+<div class="inline-flex items-center justify-center bg-surface-container-high px-3 py-1 rounded-full border border-outline-variant mb-md">
+<span class="w-2 h-2 rounded-full bg-primary-container mr-2"></span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Kepala Laboratorium</span>
+</div>
+<div class="text-left space-y-sm border-t border-outline-variant pt-md mt-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary uppercase">Department</span>
+<span class="font-body-md text-body-md font-medium text-on-surface flex items-center mt-1">
+<span class="material-symbols-outlined text-primary-container mr-2 text-[18px]">architecture</span>
+                                        Teknik Sipil
+                                    </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary uppercase">NIDN / Employee ID</span>
+<span class="font-body-md text-body-md font-medium text-on-surface flex items-center mt-1">
+<span class="material-symbols-outlined text-primary-container mr-2 text-[18px]">badge</span>
+                                        0912345678
+                                    </span>
+</div>
+</div>
+</div>
+<!-- Action -->
+<div class="bg-surface-container-low px-gutter py-md border-t border-outline-variant">
+<button class="w-full bg-primary-container hover:bg-primary text-white font-label-md text-label-md py-2 px-4 rounded transition-colors duration-200 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined mr-2 text-[18px]" style="font-variation-settings: 'FILL' 1;">edit</span>
+                                Edit Profile
+                            </button>
+</div>
+</div>
+<!-- Contact Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter shadow-sm">
+<div class="flex items-center mb-md border-b border-outline-variant pb-sm">
+<span class="material-symbols-outlined text-primary-container mr-sm" style="font-variation-settings: 'FILL' 1;">contact_mail</span>
+<h4 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Contact Information</h4>
+</div>
+<ul class="space-y-md">
+<li class="flex items-start">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-secondary mr-sm mt-1">
+<span class="material-symbols-outlined text-[18px]">email</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary uppercase">Institutional Email</span>
+<a class="font-body-md text-body-md text-primary-container hover:underline" href="mailto:rahman@um-parepare.ac.id">rahman@um-parepare.ac.id</a>
+</div>
+</li>
+<li class="flex items-start">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-secondary mr-sm mt-1">
+<span class="material-symbols-outlined text-[18px]">phone</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary uppercase">Mobile / WhatsApp</span>
+<a class="font-body-md text-body-md text-primary-container hover:underline" href="tel:+6281234567890">+62 812-3456-7890</a>
+</div>
+</li>
+<li class="flex items-start">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-secondary mr-sm mt-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary uppercase">Office Location</span>
+<span class="font-body-md text-body-md text-on-surface">Gedung Fakultas Teknik, Lt. 2<br/>Kampus UM Parepare</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Right Column: Academic & Activity -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Academic Credentials & Skills (Glassmorphism inspired container) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden relative">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container opacity-5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+<div class="p-gutter relative z-10">
+<div class="flex items-center mb-lg border-b border-outline-variant pb-sm">
+<span class="material-symbols-outlined text-primary-container mr-sm" style="font-variation-settings: 'FILL' 1;">school</span>
+<h4 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Academic Profile &amp; Expertise</h4>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Education -->
+<div>
+<h5 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-md">Educational Background</h5>
+<div class="relative pl-6 border-l-2 border-surface-container-high space-y-md">
+<div class="relative">
+<div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full border-2 border-primary-container bg-surface-container-lowest"></div>
+<p class="font-body-md text-body-md font-bold text-on-surface">S3 Teknik Sipil (Struktur)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Universitas Hasanuddin • 2015 - 2019</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full border-2 border-outline-variant bg-surface-container-lowest"></div>
+<p class="font-body-md text-body-md font-bold text-on-surface">S2 Magister Teknik Sipil</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Institut Teknologi Sepuluh Nopember • 2008 - 2011</p>
+</div>
+</div>
+</div>
+<!-- Skills/Expertise -->
+<div>
+<h5 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-md">Areas of Expertise</h5>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm text-on-surface">Analisis Struktur Bangunan</span>
+<span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm text-on-surface">Manajemen Konstruksi</span>
+<span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm text-on-surface">Material Beton Lanjut</span>
+<span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm text-on-surface">Uji Kelayakan Struktur</span>
+<span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm text-on-surface">SAP2000 / ETABS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Summary / Data Table Approach -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm flex-grow flex flex-col overflow-hidden">
+<div class="p-gutter border-b border-outline-variant bg-surface-container-lowest flex justify-between items-center">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary-container mr-sm" style="font-variation-settings: 'FILL' 1;">history</span>
+<h4 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Recent Lab Activities</h4>
+</div>
+<button class="text-primary-container font-label-md text-label-md hover:underline flex items-center">
+                                View Full Log <span class="material-symbols-outlined ml-1 text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[600px]">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="py-3 px-gutter font-headline-md text-[12px] font-bold text-primary-container uppercase tracking-wider">Date</th>
+<th class="py-3 px-gutter font-headline-md text-[12px] font-bold text-primary-container uppercase tracking-wider">Activity Type</th>
+<th class="py-3 px-gutter font-headline-md text-[12px] font-bold text-primary-container uppercase tracking-wider">Description</th>
+<th class="py-3 px-gutter font-headline-md text-[12px] font-bold text-primary-container uppercase tracking-wider text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-surface-container-high">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors bg-white">
+<td class="py-3 px-gutter whitespace-nowrap text-secondary text-sm">Oct 24, 2023</td>
+<td class="py-3 px-gutter">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-secondary mr-2 text-[18px]">verified</span>
+                                                Equipment Validation
+                                            </div>
+</td>
+<td class="py-3 px-gutter">Approved Universal Testing Machine (UTM) calibration report.</td>
+<td class="py-3 px-gutter text-right">
+<span class="inline-flex px-2 py-1 bg-[#E8F5E9] text-[#2E7D32] border border-[#C8E6C9] rounded text-xs font-medium">Completed</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors bg-surface-bright">
+<td class="py-3 px-gutter whitespace-nowrap text-secondary text-sm">Oct 22, 2023</td>
+<td class="py-3 px-gutter">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-secondary mr-2 text-[18px]">fact_check</span>
+                                                Sample Testing
+                                            </div>
+</td>
+<td class="py-3 px-gutter">Supervised compressive strength test for project 'Gedung Rektorat Baru'.</td>
+<td class="py-3 px-gutter text-right">
+<span class="inline-flex px-2 py-1 bg-[#E3F2FD] text-[#1565C0] border border-[#BBDEFB] rounded text-xs font-medium">In Progress</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors bg-white">
+<td class="py-3 px-gutter whitespace-nowrap text-secondary text-sm">Oct 18, 2023</td>
+<td class="py-3 px-gutter">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-secondary mr-2 text-[18px]">group_add</span>
+                                                User Management
+                                            </div>
+</td>
+<td class="py-3 px-gutter">Granted lab access to 15 students for 'Struktur Beton 1' practicum.</td>
+<td class="py-3 px-gutter text-right">
+<span class="inline-flex px-2 py-1 bg-[#E8F5E9] text-[#2E7D32] border border-[#C8E6C9] rounded text-xs font-medium">Completed</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-lowest transition-colors bg-surface-bright">
+<td class="py-3 px-gutter whitespace-nowrap text-secondary text-sm">Oct 15, 2023</td>
+<td class="py-3 px-gutter">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-secondary mr-2 text-[18px]">inventory_2</span>
+                                                Inventory
+                                            </div>
+</td>
+<td class="py-3 px-gutter">Requested maintenance for Concrete Mixer Unit B.</td>
+<td class="py-3 px-gutter text-right">
+<span class="inline-flex px-2 py-1 bg-[#FFF3E0] text-[#E65100] border border-[#FFE0B2] rounded text-xs font-medium">Pending Review</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('hidden');
+            if (overlay) overlay.classList.toggle('hidden');
+        }
+
+        if (sidebarToggle && sidebar) {
+            sidebarToggle.addEventListener('click', toggleSidebar);
+            if (overlay) overlay.addEventListener('click', toggleSidebar);
+        }
+    });
+</script>
+</body>
+</html>

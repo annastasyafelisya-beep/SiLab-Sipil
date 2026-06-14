@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head><script>
+// --- AUTHENTICATION GUARD ---
+// Redirect to login if not authenticated
+if (localStorage.getItem('isLoggedIn') !== 'true') {
+    window.location.replace('login.html');
+}
+
+// Global Logout Handler
+document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('a');
+    links.forEach(link => {
+        const text = link.innerText.toLowerCase();
+        const href = link.getAttribute('href');
+        if (text.includes('keluar') || text.includes('logout') || href === 'login.html') {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userNIM');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userRole');
+                window.location.replace('login.html');
+            });
+        }
+    });
+});
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pengaturan - LAB SIPIL UM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background-off-white": "#F8F9FA",
+                        "tertiary-container": "#943e46",
+                        "outline-variant": "#708090",
+                        "secondary-container": "#cbe7f5",
+                        "safety-orange": "#000080",
+                        "on-primary-container": "#8ee4a6",
+                        "inverse-primary": "#83d99c",
+                        "secondary-fixed": "#cbe7f5",
+                        "background": "#f6fbf3",
+                        "surface-container": "#ebefe8",
+                        "on-secondary-fixed": "#021f29",
+                        "on-surface": "#181d19",
+                        "inverse-on-surface": "#eef2eb",
+                        "surface": "#f6fbf3",
+                        "on-primary-fixed-variant": "#00522a",
+                        "tertiary": "#762730",
+                        "on-surface-variant": "#3f4940",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-tertiary-fixed": "#40000c",
+                        "surface-tint": "#0b6d3b",
+                        "surface-container-high": "#e5e9e2",
+                        "secondary": "#708090",
+                        "inverse-surface": "#2d322d",
+                        "tertiary-fixed": "#ffdada",
+                        "primary": "#800000",
+                        "surface-bright": "#f6fbf3",
+                        "on-primary-fixed": "#00210e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "outline": "#708090",
+                        "on-background": "#181d19",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#800000",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#9ef6b6",
+                        "surface-variant": "#dfe4dd",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "text-muted": "#6C757D",
+                        "on-tertiary-container": "#ffc3c5",
+                        "surface-container-low": "#f1f5ee",
+                        "on-tertiary-fixed-variant": "#7b2b34",
+                        "error": "#ba1a1a",
+                        "danger-red": "#DC3545",
+                        "surface-dim": "#d7dbd4",
+                        "on-secondary-container": "#4e6874",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#dfe4dd",
+                        "primary-fixed-dim": "#83d99c",
+                        "on-error-container": "#93000a",
+                        "text-charcoal": "#212529",
+                        "concrete-grey": "#546E7A",
+                        "navy-blue": "#000080",
+                        "structural-slate": "#708090"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sidebar-width": "280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "sidebar-collapsed": "80px",
+                        "unit": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Open Sans"],
+                        "headline-sm": ["Montserrat"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "body-md": ["Open Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-sm": ["Open Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    .settings-tab-btn.active {
+        border-bottom: 2px solid #800000;
+        color: #800000;
+        font-weight: 600;
+    }
+</style>
+<script>
+// --- GLOBAL SEARCH ---
+function handleGlobalSearch(event) {
+    if (event.key === 'Enter') {
+        const query = event.target.value;
+        if (query.trim() !== '') {
+            window.location.href = 'modules.html?q=' + encodeURIComponent(query);
+        }
+    }
+}
+</script></head>
+<body class="bg-background text-on-background font-body-md text-body-md flex min-h-screen">
+<!-- Will be replaced by script -->
+<aside class="hidden md:flex flex-col h-screen w-sidebar-width fixed left-0 top-0 shadow-sm bg-surface-container-low border-r border-outline-variant z-50" id="sidebar">
+<!-- Brand Area -->
+<div class="p-6 flex items-center gap-4 border-b border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary"><img alt="Logo UM Parepare" class="w-full h-full object-cover rounded-full" src="https://assets.nsd.co.id/images/kampus/logo/Universitas-Muhammadiyah-Pare-Pare.png"/></div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">SiLab Sipil</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Precision &amp; Safety</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="index.html">
+<span class="material-symbols-outlined text-secondary">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="modules.html">
+<span class="material-symbols-outlined text-secondary">science</span>
+<span class="">Lab Modules</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="calculator.html">
+<span class="material-symbols-outlined text-secondary">analytics</span>
+<span class="">Data Analysis</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="schedule.html">
+<span class="material-symbols-outlined text-secondary">calendar_today</span>
+<span class="">Schedule</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="reports.html">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="">Reports</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="inventory.html">
+<span class="material-symbols-outlined text-secondary">inventory_2</span>
+<span class="">Inventory</span>
+</a>
+</nav>
+<!-- CTA Bottom -->
+<div class="p-6 border-t border-outline-variant/30">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary-container text-on-primary rounded-xl font-body-md font-semibold hover:bg-surface-tint transition-all duration-200 shadow-sm hover:shadow active:scale-95" onclick="window.location.href='modules.html'">
+<span class="material-symbols-outlined">add</span>
+                    New Lab Test
+                </button>
+</div>
+<div class="p-6 border-t border-outline-variant/30 mt-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant cursor-pointer" onclick="window.location.href='profile.html'">
+<img alt="Dr. H. Rahman" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgIJ9zegq8a5GiBroMbKbOkFfTtmGRn-_YaJi9YDiqxa4MA7cYxgsKQjv-NbqH2EA76gK5bVnXC_0jR_IRM0YVSWzQ-N2RIzX792gQpBE0hFmWD7IWYbHQeZPUWGmugzKe1cFr5iXJ-YCL7y54zuwXqojCjsLTJWDG79xNKUNUx4k4mpL3DgpSQduNBaP8cMApxudtewsVguYrEPnpRvJgvsP1pyhbFmpytfQ0N9zjuwFF6jWQHWIJZRZFQI-_68LEva6YwfehFrY"/>
+</div>
+<div class="min-w-0">
+<p class="text-body-sm font-bold text-on-surface truncate">Dr. H. Rahman</p>
+<p class="text-label-sm text-on-surface-variant truncate">Lead Engineer</p>
+</div>
+<button class="ml-auto p-1 text-secondary hover:bg-surface-container rounded-full" onclick="window.location.href='settings.html'">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div></aside>
+<div class="hidden" id="mobile-overlay"></div>
+<!-- Main Content Area -->
+<div class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen">
+<!-- Will be replaced by script -->
+<header class="h-16 fixed top-0 right-0 left-0 md:left-sidebar-width z-30 bg-surface shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full ml-auto transition-all border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden p-2 text-secondary hover:bg-surface-container rounded-full" id="sidebar-toggle">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-bold text-primary hidden sm:block">LAB SIPIL UM Parepare</span>
+</div>
+<div class="flex items-center gap-2 md:gap-4">
+<!-- Search Bar (on_right logic) -->
+<div class="hidden md:flex items-center bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-secondary text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-48 placeholder-text-muted" id="global-search-input" onkeypress="handleGlobalSearch(event)" placeholder="Cari modul / standar..." type="text"/>
+</div>
+<!-- Trailing Icons -->
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-transform hover:scale-105">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-transform hover:scale-105 hidden sm:block">
+<span class="material-symbols-outlined">help</span>
+</button>
+<!-- Profile Avatar -->
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-transform hover:scale-105 hidden sm:block" onclick="window.location.href='settings.html'"><span class="material-symbols-outlined">settings</span></button></div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-gutter overflow-y-auto md:ml-sidebar-width pt-24">
+<div class="max-w-container-max mx-auto bg-surface-container-lowest border border-outline-variant rounded p-lg">
+<div class="flex border-b border-surface-variant mb-lg overflow-x-auto">
+<button class="settings-tab-btn active px-md py-sm font-label-md text-label-md mr-sm" data-target="appearance">Tampilan</button>
+<button class="settings-tab-btn px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors mr-sm" data-target="notifications">Notifikasi</button>
+<button class="settings-tab-btn px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors mr-sm" data-target="account">Akun</button>
+<button class="settings-tab-btn px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors mr-sm" data-target="language">Bahasa</button>
+<button class="settings-tab-btn px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-target="system">Sistem</button>
+</div>
+<div class="flex flex-col gap-xl">
+<section class="settings-section" id="appearance">
+<h2 class="font-headline-sm text-headline-sm text-primary-container mb-md">Tampilan (Appearance)</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="p-md border border-outline-variant rounded bg-surface">
+<h3 class="font-body-lg text-body-lg font-medium mb-sm">Mode Gelap / Terang</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Sesuaikan tema aplikasi berdasarkan preferensi pencahayaan Anda.</p>
+<label class="flex items-center cursor-pointer">
+<div class="relative">
+<input class="sr-only" type="checkbox"/>
+<div class="block bg-surface-variant w-14 h-8 rounded-full border border-outline-variant"></div>
+<div class="dot absolute left-1 top-1 bg-surface-container-lowest w-6 h-6 rounded-full transition transform border border-outline-variant"></div>
+</div>
+<div class="ml-3 font-body-md text-body-md">Gunakan Mode Gelap</div>
+</label>
+</div>
+<div class="p-md border border-outline-variant rounded bg-surface">
+<h3 class="font-body-lg text-body-lg font-medium mb-sm">Warna Tema</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Pilih warna aksen utama aplikasi.</p>
+<select class="w-full p-sm border border-outline-variant rounded bg-surface-container-lowest text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none">
+<option selected="" value="maroon">Institutional Maroon</option>
+<option value="navy">Professional Navy</option>
+<option value="grey">Concrete Grey</option>
+</select>
+</div>
+</div>
+</section>
+<div class="mt-xl pt-lg border-t border-outline-variant flex justify-end">
+<button class="bg-primary-container hover:bg-[#660000] text-white font-label-md text-label-md py-sm px-lg rounded transition-all shadow-sm active:scale-95">
+                            Simpan Perubahan
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('hidden');
+            overlay.classList.toggle('hidden');
+        }
+
+        if (sidebarToggle && sidebar && overlay) {
+            sidebarToggle.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+        }
+    });
+
+    document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.settings-tab-btn').forEach(b => {
+                b.classList.remove('active');
+                b.classList.add('text-on-surface-variant');
+            });
+            btn.classList.add('active');
+            btn.classList.remove('text-on-surface-variant');
+        });
+    });
+</script>
+</body>
+</html>

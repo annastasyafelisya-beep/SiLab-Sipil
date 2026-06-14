@@ -1,0 +1,14 @@
+# FastAPI backend requirements
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pydantic>=2.0.0
+
+# Scientific computing
+numpy>=1.26.0
+scipy>=1.13.0
+
+# Google Drive - optional, comment if not needed
+# google-api-python-client>=2.0.0
+# google-auth>=2.0.0
+# google-auth-httplib2>=0.2.0
+# google-auth-oauthlib>=1.0.0

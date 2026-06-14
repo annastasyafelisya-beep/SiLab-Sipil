@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html lang="id" style="">
+<head><script>
+// --- AUTHENTICATION GUARD ---
+// Redirect to login if not authenticated
+if (localStorage.getItem('isLoggedIn') !== 'true') {
+    window.location.replace('login.html');
+}
+
+// Global Logout Handler
+document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('a');
+    links.forEach(link => {
+        const text = link.innerText.toLowerCase();
+        const href = link.getAttribute('href');
+        if (text.includes('keluar') || text.includes('logout') || href === 'login.html') {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userNIM');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userRole');
+                window.location.replace('login.html');
+            });
+        }
+    });
+});
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SiLab Sipil - Modul Praktikum</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Montserrat, Open Sans, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Montserrat:wght@400;600;700&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background-off-white": "#F8F9FA",
+                        "tertiary-container": "#943e46",
+                        "outline-variant": "#708090",
+                        "secondary-container": "#cbe7f5",
+                        "safety-orange": "#000080",
+                        "on-primary-container": "#8ee4a6",
+                        "inverse-primary": "#83d99c",
+                        "secondary-fixed": "#cbe7f5",
+                        "background": "#f6fbf3",
+                        "surface-container": "#ebefe8",
+                        "on-secondary-fixed": "#021f29",
+                        "on-surface": "#181d19",
+                        "inverse-on-surface": "#eef2eb",
+                        "surface": "#f6fbf3",
+                        "on-primary-fixed-variant": "#00522a",
+                        "tertiary": "#762730",
+                        "on-surface-variant": "#3f4940",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-tertiary-fixed": "#40000c",
+                        "surface-tint": "#0b6d3b",
+                        "surface-container-high": "#e5e9e2",
+                        "secondary": "#708090",
+                        "inverse-surface": "#2d322d",
+                        "tertiary-fixed": "#ffdada",
+                        "primary": "#800000",
+                        "surface-bright": "#f6fbf3",
+                        "on-primary-fixed": "#00210e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "outline": "#708090",
+                        "on-background": "#181d19",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#800000",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#9ef6b6",
+                        "surface-variant": "#dfe4dd",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "text-muted": "#6C757D",
+                        "on-tertiary-container": "#ffc3c5",
+                        "surface-container-low": "#f1f5ee",
+                        "on-tertiary-fixed-variant": "#7b2b34",
+                        "error": "#ba1a1a",
+                        "danger-red": "#DC3545",
+                        "surface-dim": "#d7dbd4",
+                        "on-secondary-container": "#4e6874",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#dfe4dd",
+                        "primary-fixed-dim": "#83d99c",
+                        "on-error-container": "#93000a",
+                        "text-charcoal": "#212529",
+                        "concrete-grey": "#546E7A",
+                        "navy-blue": "#000080",
+                        "structural-slate": "#708090"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sidebar-width": "280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "sidebar-collapsed": "80px",
+                        "unit": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Open Sans"],
+                        "headline-sm": ["Montserrat"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "body-md": ["Open Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-sm": ["Open Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for clean look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #dfe4dd; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #bec9be; }
+        
+        /* Smooth scrolling for anchor links */
+        html { scroll-behavior: smooth; }
+    </style>
+<script>
+// --- GLOBAL SEARCH ---
+function handleGlobalSearch(event) {
+    if (event.key === 'Enter') {
+        const query = event.target.value;
+        if (query.trim() !== '') {
+            window.location.href = 'modules.html?q=' + encodeURIComponent(query);
+        }
+    }
+}
+</script></head>
+<body class="bg-background-off-white text-text-charcoal font-body-md antialiased overflow-x-hidden">
+<!-- Shell Container -->
+<div class="flex min-h-screen">
+<!-- SideNavBar (from JSON) -->
+<aside class="hidden md:flex flex-col h-screen w-sidebar-width fixed left-0 top-0 shadow-sm bg-surface-container-low border-r border-outline-variant z-50" id="sidebar">
+<!-- Brand Area -->
+<div class="p-6 flex items-center gap-4 border-b border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary"><img alt="Logo UM Parepare" class="w-full h-full object-cover rounded-full" src="https://assets.nsd.co.id/images/kampus/logo/Universitas-Muhammadiyah-Pare-Pare.png"/></div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">SiLab Sipil</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Precision &amp; Safety</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="index.html">
+<span class="material-symbols-outlined text-secondary">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary font-bold border-r-4 border-primary bg-surface-container-high hover:scale-[1.02] transition-all duration-200 active:scale-95 text-body-md" href="modules.html">
+<span class="material-symbols-outlined icon-fill text-primary">science</span>
+<span class="">Lab Modules</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="calculator.html">
+<span class="material-symbols-outlined text-secondary">analytics</span>
+<span class="">Data Analysis</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="schedule.html">
+<span class="material-symbols-outlined text-secondary">calendar_today</span>
+<span class="">Schedule</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="reports.html">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="">Reports</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 hover:scale-[1.02] active:scale-95 text-body-md font-body-md" href="inventory.html">
+<span class="material-symbols-outlined text-secondary">inventory_2</span>
+<span class="">Inventory</span>
+</a>
+</nav>
+<!-- CTA Bottom -->
+<div class="p-6 border-t border-outline-variant/30">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary-container text-on-primary rounded-xl font-body-md font-semibold hover:bg-surface-tint transition-all duration-200 shadow-sm hover:shadow active:scale-95" onclick="window.location.href='modules.html'">
+<span class="material-symbols-outlined">add</span>
+                    New Lab Test
+                </button>
+</div>
+<div class="p-6 border-t border-outline-variant/30 mt-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant cursor-pointer" onclick="window.location.href='profile.html'">
+<img alt="Dr. H. Rahman" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgIJ9zegq8a5GiBroMbKbOkFfTtmGRn-_YaJi9YDiqxa4MA7cYxgsKQjv-NbqH2EA76gK5bVnXC_0jR_IRM0YVSWzQ-N2RIzX792gQpBE0hFmWD7IWYbHQeZPUWGmugzKe1cFr5iXJ-YCL7y54zuwXqojCjsLTJWDG79xNKUNUx4k4mpL3DgpSQduNBaP8cMApxudtewsVguYrEPnpRvJgvsP1pyhbFmpytfQ0N9zjuwFF6jWQHWIJZRZFQI-_68LEva6YwfehFrY"/>
+</div>
+<div class="min-w-0">
+<p class="text-body-sm font-bold text-on-surface truncate">Dr. H. Rahman</p>
+<p class="text-label-sm text-on-surface-variant truncate">Lead Engineer</p>
+</div>
+<button class="ml-auto p-1 text-secondary hover:bg-surface-container rounded-full" onclick="window.location.href='settings.html'">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div></aside>
+<!-- Mobile Overlay -->
+<div class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden" id="mobile-overlay"></div>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-sidebar-width min-w-0">
+<!-- TopAppBar (from JSON) -->
+<header class="h-16 fixed top-0 right-0 left-0 md:left-sidebar-width z-30 bg-surface shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full ml-auto transition-all border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden p-2 text-secondary hover:bg-surface-container rounded-full" id="sidebar-toggle">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-bold text-primary hidden sm:block">LAB SIPIL UM Parepare</span>
+</div>
+<div class="flex items-center gap-2 md:gap-4">
+<!-- Search Bar (on_right logic) -->
+<div class="hidden md:flex items-center bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-secondary text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-48 placeholder-text-muted" id="global-search-input" onkeypress="handleGlobalSearch(event)" placeholder="Cari modul / standar..." type="text"/>
+</div>
+<!-- Trailing Icons -->
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-transform hover:scale-105">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-transform hover:scale-105 hidden sm:block">
+<span class="material-symbols-outlined">help</span>
+</button>
+<!-- Profile Avatar -->
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-transform hover:scale-105 hidden sm:block" onclick="window.location.href='settings.html'"><span class="material-symbols-outlined">settings</span></button></div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 pt-24 pb-24 px-margin-mobile md:px-margin-desktop overflow-y-auto md:ml-sidebar-width">
+<!-- Main Catalog Container -->
+<div class="max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-primary font-bold">Katalog Modul Praktikum</h2>
+<p class="text-body-md text-on-surface-variant mt-2">Akses seluruh panduan dan modul laboratorium Teknik Sipil secara langsung dari sistem cloud (Google Drive).</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="pl-10 pr-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-shadow text-body-sm w-full md:w-64" id="search-module" onkeyup="filterModules()" placeholder="Cari modul spesifik..." type="text"/>
+</div>
+<button class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors text-on-surface border border-outline-variant" onclick="loadModules()">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Status Indicator -->
+<div class="flex flex-col items-center justify-center py-12 hidden" id="loading-indicator">
+<span class="material-symbols-outlined animate-spin text-primary text-4xl mb-4">progress_activity</span>
+<p class="text-label-md text-on-surface-variant">Mengambil data dari Google Drive...</p>
+</div>
+<div class="bg-error-container text-on-error-container p-4 rounded-xl mb-6 hidden flex items-start gap-3" id="error-indicator">
+<span class="material-symbols-outlined">error</span>
+<div>
+<h4 class="font-bold">Gagal Memuat Modul</h4>
+<p class="text-sm mt-1" id="error-message">Terjadi kesalahan saat menghubungi backend.</p>
+</div>
+</div>
+<!-- Modules Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12" id="modules-grid">
+<!-- Module Cards will be injected here -->
+</div>
+<!-- Standards Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 pt-8 border-t border-outline-variant/30 mt-8">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-secondary font-bold">Standar Pengujian Lab</h2>
+<p class="text-body-md text-on-surface-variant mt-2">Referensi dokumen SNI dan ASTM yang digunakan dalam pengujian laboratorium.</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="pl-10 pr-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none transition-shadow text-body-sm w-full md:w-64" id="search-standard" onkeyup="filterStandards()" placeholder="Cari standar..." type="text"/>
+</div>
+<button class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors text-on-surface border border-outline-variant" onclick="loadStandards()">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Standards Status Indicator -->
+<div class="flex flex-col items-center justify-center py-12 hidden" id="loading-indicator-std">
+<span class="material-symbols-outlined animate-spin text-secondary text-4xl mb-4">progress_activity</span>
+<p class="text-label-md text-on-surface-variant">Mengambil data standar dari Google Drive...</p>
+</div>
+<div class="bg-error-container text-on-error-container p-4 rounded-xl mb-6 hidden flex items-start gap-3" id="error-indicator-std">
+<span class="material-symbols-outlined">error</span>
+<div>
+<h4 class="font-bold">Gagal Memuat Standar</h4>
+<p class="text-sm mt-1" id="error-message-std">Terjadi kesalahan saat menghubungi backend.</p>
+</div>
+</div>
+<!-- Standards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="standards-grid">
+<!-- Standards Cards will be injected here -->
+</div>
+</div>
+<!-- Add API integration script -->
+<script src="js/api.js"></script>
+<script>
+    let allModules = [];
+
+    async function loadModules() {
+        const grid = document.getElementById('modules-grid');
+        const loader = document.getElementById('loading-indicator');
+        const errorBox = document.getElementById('error-indicator');
+        const errorMsg = document.getElementById('error-message');
+        
+        grid.innerHTML = '';
+        errorBox.classList.add('hidden');
+        loader.classList.remove('hidden');
+        
+        try {
+            const response = await window.DriveAPI.fetchModules();
+            if (response.status === 'error') {
+                throw new Error(response.message || "Unknown error");
+            }
+            
+            allModules = response.data || [];
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const queryParam = urlParams.get('q');
+            if (queryParam) {
+                document.getElementById('search-module').value = queryParam;
+                filterModules();
+            } else {
+                renderModules(allModules);
+            }
+            
+            // If it's mock data, maybe show a little toast or note
+            if (response.status === 'mock') {
+                console.warn("Using mock data. Google Drive credentials not found on server.");
+            }
+            
+        } catch (error) {
+            console.error(error);
+            errorMsg.innerText = error.message + "\nPastikan server backend uvicorn berjalan.";
+            errorBox.classList.remove('hidden');
+        } finally {
+            loader.classList.add('hidden');
+        }
+    }
+
+    function renderModules(modules) {
+        const grid = document.getElementById('modules-grid');
+        grid.innerHTML = '';
+        
+        if (modules.length === 0) {
+            grid.innerHTML = `
+                <div class="col-span-full flex flex-col items-center justify-center py-16 px-4 bg-surface-container-lowest rounded-2xl border border-dashed border-outline-variant/50 text-center">
+                    <div class="w-20 h-20 bg-surface-container-low rounded-full flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant">search_off</span>
+                    </div>
+                    <h3 class="text-title-lg font-bold text-on-surface mb-2">Modul Tidak Ditemukan</h3>
+                    <p class="text-body-md text-on-surface-variant max-w-md">Maaf, kata kunci yang Anda cari tidak cocok dengan modul mana pun. Coba gunakan kata kunci lain atau periksa kembali ejaan Anda.</p>
+                    <button class="mt-6 px-6 py-2 bg-primary-container text-on-primary-container rounded-full font-label-md font-bold hover:bg-primary/20 transition-colors" onclick="document.getElementById('search-module').value=''; filterModules();">Reset Pencarian</button>
+                </div>
+            `;
+            return;
+        }
+        
+        modules.forEach(mod => {
+            const card = document.createElement('div');
+            card.className = "bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-md transition-shadow group flex flex-col";
+            
+            card.innerHTML = `
+                <div class="h-32 bg-surface-container-low relative flex items-center justify-center overflow-hidden border-b border-outline-variant/30">
+                    <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPjxwaGF0aCBkPSJNMCAwbDIwIDIwTDAgNDBWMHptNDAgMGwtMjAgMjAgMjAgMjBWMHoiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')]"></div>
+                    ${mod.thumbnail 
+                        ? `<img src="${mod.thumbnail}" class="w-full h-full object-cover object-top opacity-90 group-hover:scale-105 transition-transform duration-500" alt="Cover" />` 
+                        : `<span class="material-symbols-outlined text-6xl text-secondary group-hover:scale-110 transition-transform duration-500">${mod.icon || 'picture_as_pdf'}</span>`
+                    }
+                    <div class="absolute top-2 right-2 bg-white/80 backdrop-blur text-xs font-bold px-2 py-1 rounded shadow-sm text-primary">PDF</div>
+                </div>
+                <div class="p-4 flex flex-col flex-1">
+                    <span class="text-[10px] font-bold text-secondary uppercase tracking-wider mb-1">${mod.category || 'Dokumen'}</span>
+                    <h3 class="font-headline-sm text-label-md font-bold text-on-surface line-clamp-2 mb-2 group-hover:text-primary transition-colors">${mod.name}</h3>
+                    <div class="mt-auto flex items-center justify-between text-xs text-on-surface-variant">
+                        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">sd_card</span> ${mod.size || 'Unknown'}</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-lowest border-t border-outline-variant/30 p-3 grid grid-cols-2 gap-2">
+                    <a href="${mod.url}" target="_blank" class="text-center py-2 bg-surface-container-low hover:bg-surface-container text-on-surface rounded font-label-sm font-bold transition-colors">Pratinjau</a>
+                    <a href="${mod.url}" target="_blank" class="text-center py-2 bg-primary-container hover:bg-primary/20 text-on-primary-container rounded font-label-sm font-bold transition-colors">Unduh</a>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function filterModules() {
+        const query = document.getElementById('search-module').value.toLowerCase();
+        const filtered = allModules.filter(mod => 
+            mod.name.toLowerCase().includes(query) || 
+            (mod.category && mod.category.toLowerCase().includes(query))
+        );
+        renderModules(filtered);
+    }
+
+    let allStandards = [];
+
+    async function loadStandards() {
+        const grid = document.getElementById('standards-grid');
+        const loader = document.getElementById('loading-indicator-std');
+        const errorBox = document.getElementById('error-indicator-std');
+        const errorMsg = document.getElementById('error-message-std');
+        
+        grid.innerHTML = '';
+        errorBox.classList.add('hidden');
+        loader.classList.remove('hidden');
+        
+        try {
+            const response = await window.DriveAPI.fetchStandards();
+            if (response.status === 'error') {
+                throw new Error(response.message || "Unknown error");
+            }
+            
+            allStandards = response.data || [];
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const queryParam = urlParams.get('q');
+            if (queryParam) {
+                document.getElementById('search-standard').value = queryParam;
+                filterStandards();
+            } else {
+                renderStandards(allStandards);
+            }
+        } catch (error) {
+            console.error(error);
+            errorMsg.innerText = error.message;
+            errorBox.classList.remove('hidden');
+        } finally {
+            loader.classList.add('hidden');
+        }
+    }
+
+    function renderStandards(standards) {
+        const grid = document.getElementById('standards-grid');
+        grid.innerHTML = '';
+        
+        if (standards.length === 0) {
+            grid.innerHTML = `
+                <div class="col-span-full flex flex-col items-center justify-center py-16 px-4 bg-surface-container-lowest rounded-2xl border border-dashed border-outline-variant/50 text-center">
+                    <div class="w-20 h-20 bg-surface-container-low rounded-full flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant">menu_book</span>
+                    </div>
+                    <h3 class="text-title-lg font-bold text-on-surface mb-2">Standar Tidak Ditemukan</h3>
+                    <p class="text-body-md text-on-surface-variant max-w-md">Maaf, kata kunci yang Anda cari tidak cocok dengan dokumen standar (SNI/ASTM) mana pun. Coba gunakan kata kunci lain.</p>
+                    <button class="mt-6 px-6 py-2 bg-secondary text-white rounded-full font-label-md font-bold hover:bg-secondary-container hover:text-on-secondary-container transition-colors" onclick="document.getElementById('search-standard').value=''; filterStandards();">Reset Pencarian</button>
+                </div>
+            `;
+            return;
+        }
+        
+        standards.forEach(std => {
+            const card = document.createElement('div');
+            card.className = "bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-md transition-shadow group flex flex-col";
+            
+            card.innerHTML = `
+                <div class="p-4 flex flex-col flex-1">
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="material-symbols-outlined text-4xl text-secondary group-hover:scale-110 transition-transform">${std.icon || 'menu_book'}</span>
+                        <div class="bg-surface-container-low text-xs font-bold px-2 py-1 rounded text-secondary">SNI / ASTM</div>
+                    </div>
+                    <h3 class="font-headline-sm text-label-md font-bold text-on-surface line-clamp-3 mb-2 group-hover:text-secondary transition-colors">${std.name}</h3>
+                    <div class="mt-auto flex items-center justify-between text-xs text-on-surface-variant pt-2 border-t border-outline-variant/20">
+                        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">sd_card</span> ${std.size || 'Unknown'}</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-lowest border-t border-outline-variant/30 p-2 grid grid-cols-2 gap-2">
+                    <a href="${std.url}" target="_blank" class="text-center py-2 bg-surface-container-low hover:bg-surface-container text-on-surface rounded font-label-sm font-bold transition-colors">Pratinjau</a>
+                    <a href="${std.url}" target="_blank" class="text-center py-2 bg-secondary text-white hover:bg-secondary-container hover:text-on-secondary-container rounded font-label-sm font-bold transition-colors">Unduh</a>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function filterStandards() {
+        const query = document.getElementById('search-standard').value.toLowerCase();
+        const filtered = allStandards.filter(std => 
+            std.name.toLowerCase().includes(query)
+        );
+        renderStandards(filtered);
+    }
+
+    // Load modules and standards when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            loadModules();
+            loadStandards();
+        }, 100);
+    });
+</script>
+</main>
+</div>
+</div>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-8 right-8 bg-safety-orange hover:bg-[#000066] text-white rounded-full h-14 px-6 flex items-center justify-center shadow-lg hover:shadow-xl transition-all hover:scale-105 active:scale-95 group z-50" onclick="window.location.href='calculator.html'">
+<span class="material-symbols-outlined mr-2 group-hover:rotate-12 transition-transform">calculate</span>
+<span class="font-headline-sm text-[16px] font-semibold tracking-wide">Buka Kalkulator Mix Design</span>
+</button>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('hidden');
+            overlay.classList.toggle('hidden');
+        }
+
+        if (sidebarToggle && sidebar && overlay) {
+            sidebarToggle.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+        }
+    });
+</script>
+</body>
+</html>

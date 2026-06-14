@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - SiLab Sipil UMP</title>
+<!-- Google Fonts: Montserrat and Roboto for academic precision -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols for icon integrity -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "primary-container": "#800000",
+                "on-surface-variant": "#5a413d",
+                "outline-variant": "#e2bfb9",
+                "outline": "#8e706c",
+                "primary": "#570000",
+        }
+      }
+    }
+  }
+</script>
+<style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa; /* Surface color */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .login-card {
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.08); /* Level 2 Shadow per guidelines */
+            border: 1px solid rgba(111, 122, 112, 0.2); /* Concrete Grey at 20% */
+        }
+        .input-focus-ring:focus {
+            outline: none;
+            border-color: #800000;
+            border-width: 2px;
+        }
+        .subtle-grid {
+            background-image: linear-gradient(rgba(111, 122, 112, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(111, 122, 112, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+</style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center subtle-grid">
+
+<!-- Main Content Container (Centered Login) -->
+<main class="flex-grow flex items-center justify-center w-full px-4 md:px-0">
+<div class="login-card bg-white w-full max-w-[420px] rounded-xl p-8 transition-all duration-300 transform hover:scale-[1.01]">
+<!-- Header/Logo Section -->
+<div class="flex flex-col items-center text-center mb-8">
+<div class="w-24 h-24 mb-6">
+<img alt="Universitas Muhammadiyah Parepare Logo" class="w-full h-full object-contain" src="https://assets.nsd.co.id/images/kampus/logo/Universitas-Muhammadiyah-Pare-Pare.png"/>
+</div>
+<h1 class="font-headline-md text-2xl text-primary-container mb-1 tracking-tight font-bold">Login Ke SiLab Sipil</h1>
+<p class="font-body-sm text-sm text-on-surface-variant max-w-[300px]">
+    Sistem Informasi Laboratorium Teknik Sipil UM Parepare
+</p>
+</div>
+
+<!-- Login Form -->
+<form id="login-form" class="space-y-6">
+    <!-- Input 1: Email/NIM -->
+    <div>
+        <label class="block font-label-md text-sm text-on-surface-variant mb-2 font-medium" for="identifier">
+            Email atau NIM
+        </label>
+        <div class="relative group">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">person</span>
+            <input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg text-sm text-on-surface placeholder-outline/60 input-focus-ring transition-all focus:ring-primary-container" id="identifier" name="identifier" placeholder="Contoh: admin atau 210101" required="" type="text"/>
+        </div>
+    </div>
+    
+    <!-- Input 2: Kata Sandi -->
+    <div>
+        <div class="flex justify-between items-center mb-2">
+            <label class="font-label-md text-sm text-on-surface-variant font-medium" for="password">
+                Kata Sandi
+            </label>
+        </div>
+        <div class="relative group">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">lock</span>
+            <input class="w-full pl-10 pr-12 py-3 bg-white border border-outline-variant rounded-lg text-sm text-on-surface placeholder-outline/60 input-focus-ring transition-all focus:ring-primary-container" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+            <button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary-container active:scale-90 transition-all" onclick="togglePassword()" type="button">
+                <span class="material-symbols-outlined" id="eye-icon">visibility</span>
+            </button>
+        </div>
+        <!-- Pesan Error -->
+        <p id="error-message" class="text-red-600 text-xs mt-2 hidden font-medium">NIM atau Kata Sandi salah.</p>
+    </div>
+    
+    <!-- Primary Submit Button -->
+    <button class="w-full bg-[#800000] text-white font-medium text-sm py-4 rounded-lg flex items-center justify-center gap-2 hover:bg-[#570000] transition-all duration-200 active:scale-95 shadow-sm" type="submit">
+        Masuk Ke Sistem
+        <span class="material-symbols-outlined text-[18px]">login</span>
+    </button>
+</form>
+
+<!-- Secondary Links/Help -->
+<div class="mt-8 pt-6 border-t border-outline-variant/30 text-center">
+    <p class="font-body-sm text-xs text-on-surface-variant">
+        Belum memiliki akun lab? 
+        <a class="text-primary-container font-bold hover:underline" href="#">Hubungi Admin</a>
+    </p>
+</div>
+</div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-6 px-4 flex justify-center items-center">
+    <p class="font-body-sm text-xs text-outline text-center">
+        © 2026 Laboratorium Teknik Sipil - Universitas Muhammadiyah Parepare
+    </p>
+</footer>
+
+<!-- Interactive Logic -->
+<script>
+    // 1. DATABASE AKUN (Datasheet)
+    // Di masa depan ini akan dipindahkan ke backend database (MySQL/PostgreSQL)
+    const validUsers = {
+        "admin": { password: "adminpassword", role: "admin", name: "Administrator" },
+        "210101": { password: "password123", role: "student", name: "Ahmad" },
+        "210102": { password: "password123", role: "student", name: "Budi" },
+        "210103": { password: "password123", role: "student", name: "Citra" }
+    };
+
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eye-icon');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            eyeIcon.innerText = 'visibility_off';
+        } else {
+            passwordInput.type = 'password';
+            eyeIcon.innerText = 'visibility';
+        }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = this.querySelector('button[type="submit"]');
+        const originalContent = btn.innerHTML;
+        const identifier = document.getElementById('identifier').value.trim();
+        const password = document.getElementById('password').value;
+        const errorMsg = document.getElementById('error-message');
+        
+        // Sembunyikan error awal
+        errorMsg.classList.add('hidden');
+        
+        // Animasi Loading
+        btn.disabled = true;
+        btn.innerHTML = `
+            <svg class="animate-spin h-5 w-5 text-white mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg> Memproses...
+        `;
+        
+        // Simulasi request ke backend
+        setTimeout(() => {
+            // Validasi Akun
+            const user = validUsers[identifier];
+            
+            if (user && user.password === password) {
+                // Berhasil Login
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userNIM', identifier);
+                localStorage.setItem('userName', user.name);
+                localStorage.setItem('userRole', user.role);
+                
+                // Pindah ke Dashboard
+                window.location.href = 'index.html';
+            } else {
+                // Gagal Login
+                errorMsg.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            }
+        }, 1000); // jeda 1 detik
+    });
+    
+    // Jika sudah login, otomatis masuk ke dashboard
+    window.onload = function() {
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'index.html';
+        }
+    }
+</script>
+</body>
+</html>
